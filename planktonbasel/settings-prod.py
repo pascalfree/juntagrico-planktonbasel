@@ -4,6 +4,7 @@ Django settings for demo project.
 
 import os
 import ast
+from juntagrico import defaults
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,15 +24,16 @@ INSTALLED_APPS = [
     'django.contrib.sites',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'django.contrib.admin',
+    'juntagrico.apps.JuntagricoAdminConfig',
     'djrichtextfield',
+    'django_select2',
     'planktonbasel',
     'juntagrico_billing',
     'juntagrico',
-    'fontawesomefree',
     'import_export',
     'impersonate',
     'crispy_forms',
+    'crispy_bootstrap4',
     'adminsortable2',
     'polymorphic',
 ]
@@ -109,15 +111,14 @@ MIDDLEWARE = [
     'django.contrib.sites.middleware.CurrentSiteMiddleware'
 ]
 
-DJRICHTEXTFIELD_CONFIG = {
-    'js': ['/static/juntagrico/external/tinymce/tinymce.min.js'],
-    'init_template': 'djrichtextfield/init/tinymce.js',
-    'settings': {
+DJRICHTEXTFIELD_CONFIG = defaults.richtextfield_config(
+    LANGUAGE_CODE,
+    admin={
         'menubar': False,
         'plugins': 'link  lists',
-        'toolbar': 'undo redo | bold italic | alignleft aligncenter alignright alignjustify | outdent indent | bullist numlist | link'
-    }
-}
+        'toolbar': 'undo redo | bold italic | alignleft aligncenter alignright alignjustify | outdent indent | bullist numlist | link',
+    },
+)
 
 DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
 
@@ -150,8 +151,8 @@ EMAIL_USE_TLS = os.environ.get('JUNTAGRICO_EMAIL_TLS', 'False')=='True'
 EMAIL_USE_SSL = os.environ.get('JUNTAGRICO_EMAIL_SSL', 'False')=='True'
 FROM_FILTER = ast.literal_eval(os.environ.get('JUNTAGRICO_FROM_FILTER'))
 DEFAULT_FROM_EMAIL = os.environ.get('JUNTAGRICO_DEFAULT_FROM')
+EMAIL_BACKEND = 'juntagrico.backends.email.EmailBackend'
 
-SESSION_SERIALIZER = 'django.contrib.sessions.serializers.PickleSerializer'
 STORAGES = {
     "default": {
         "BACKEND": "django.core.files.storage.FileSystemStorage",

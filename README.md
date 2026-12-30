@@ -29,15 +29,15 @@ Currently package version are managed as follows:
 #### Development
 Pin to compatible minor version.
 ```
-juntagrico~=1.7.8
-juntagrico-billing~=1.7.6
+juntagrico~=2.0.16
+juntagrico-billing~=2.0.1
 ```
 
 #### Production
 Pin to exact minor version. Manually update after testing compatibility.
 ```
-juntagrico==1.7.8
-juntagrico-billing==1.7.6
+juntagrico==2.0.16
+juntagrico-billing==2.0.1
 ```
 ## Deployment
 

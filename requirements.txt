@@ -1,5 +1,4 @@
-juntagrico==1.7.10
-juntagrico-billing==1.7.7
-gunicorn~=22.0.0
-psycopg>=3.1.8
+juntagrico==2.0.16
+juntagrico-billing==2.0.1
+gunicorn~=25.1.0
 psycopg-binary>=3.1.8
